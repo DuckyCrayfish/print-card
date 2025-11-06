@@ -4,10 +4,6 @@ import resolve from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
 import typescript from '@rollup/plugin-typescript';
 import serve from 'rollup-plugin-serve';
-import { ignoreSelectFiles } from './elements/ignore/select.mjs';
-import { ignoreSwitchFiles } from './elements/ignore/switch.mjs';
-import { ignoreTextfieldFiles } from './elements/ignore/textfield.mjs';
-import ignore from './rollup-plugins/ignore.mjs';
 
 export default {
   input: ['src/boilerplate-card.ts'],
@@ -15,12 +11,17 @@ export default {
     dir: './dist',
     format: 'es',
   },
+  logLevel: 'debug',
   plugins: [
     resolve(),
     typescript(),
     json(),
     babel({
       exclude: 'node_modules/**',
+      format: 'es',
+      include: 'src/**',
+      exclude: 'homeassistant-frontend/**',
+      babelHelpers: 'bundled',
     }),
     terser(),
     serve({
@@ -32,10 +33,6 @@ export default {
         'Access-Control-Allow-Origin': '*',
       },
     }),
-    ignore({
-      files: [...ignoreTextfieldFiles, ...ignoreSelectFiles, ...ignoreSwitchFiles].map((file) =>
-        import.meta.resolve(file),
-      ),
-    }),
+    sizes({ details: true }),
   ],
 };

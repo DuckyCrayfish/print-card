@@ -5,10 +5,6 @@ import nodeResolve from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
 import typescript from '@rollup/plugin-typescript';
 import serve from 'rollup-plugin-serve';
-import { ignoreSelectFiles } from './elements/ignore/select.mjs';
-import { ignoreSwitchFiles } from './elements/ignore/switch.mjs';
-import { ignoreTextfieldFiles } from './elements/ignore/textfield.mjs';
-import ignore from './rollup-plugins/ignore.mjs';
 
 const dev = process.env.ROLLUP_WATCH;
 
@@ -29,14 +25,10 @@ const plugins = [
   json(),
   babel({
     exclude: 'node_modules/**',
+    babelHelpers: 'bundled',
   }),
   dev && serve(serveopts),
   !dev && terser(),
-  ignore({
-    files: [...ignoreTextfieldFiles, ...ignoreSelectFiles, ...ignoreSwitchFiles].map((file) =>
-      import.meta.resolve(file),
-    ),
-  }),
 ];
 
 export default [
