@@ -1,9 +1,8 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { HomeAssistant, LovelaceCardEditor, fireEvent } from 'custom-card-helpers';
-import { CSSResultGroup, LitElement, TemplateResult, css, html } from 'lit';
-
+import { CSSResultGroup, LitElement, TemplateResult, css, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { BoilerplateCardConfig } from './types';
+import { CardHelpers } from './types/stubs/home-assistant';
 
 @customElement('boilerplate-card-editor')
 export class BoilerplateCardEditor extends LitElement implements LovelaceCardEditor {
@@ -11,7 +10,7 @@ export class BoilerplateCardEditor extends LitElement implements LovelaceCardEdi
 
   @state() private _config?: BoilerplateCardConfig;
 
-  @state() private _helpers?: any;
+  @state() private _helpers?: CardHelpers;
 
   private _initialized = false;
 
@@ -49,9 +48,9 @@ export class BoilerplateCardEditor extends LitElement implements LovelaceCardEdi
     return this._config?.show_error || false;
   }
 
-  protected render(): TemplateResult | void {
+  protected render(): TemplateResult | typeof nothing | void {
     if (!this.hass || !this._helpers) {
-      return html``;
+      return nothing;
     }
 
     // You can restrict on domain type
@@ -110,7 +109,7 @@ export class BoilerplateCardEditor extends LitElement implements LovelaceCardEdi
   }
 
   private async loadCardHelpers(): Promise<void> {
-    this._helpers = await (window as any).loadCardHelpers();
+    this._helpers = await window.loadCardHelpers();
   }
 
   private _valueChanged(ev): void {
@@ -137,17 +136,23 @@ export class BoilerplateCardEditor extends LitElement implements LovelaceCardEdi
   }
 
   static styles: CSSResultGroup = css`
-        ha-select,
-        mwc-select,
-        mwc-textfield {
-          margin-bottom: 16px;
-          display: block;
-        }
-        mwc-formfield {
-          padding-bottom: 8px;
-        }
-        mwc-switch {
-          --mdc-theme-secondary: var(--switch-checked-color);
-        }
-      `;
+    ha-select,
+    mwc-select,
+    mwc-textfield {
+      margin-bottom: 16px;
+      display: block;
+    }
+    mwc-formfield {
+      padding-bottom: 8px;
+    }
+    mwc-switch {
+      --mdc-theme-secondary: var(--switch-checked-color);
+    }
+  `;
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'boilerplate-card-editor': LovelaceCardEditor;
+  }
 }
