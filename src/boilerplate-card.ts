@@ -32,7 +32,7 @@ window.customCards.push({
 @customElement('boilerplate-card')
 export class BoilerplateCard extends LitElement implements LovelaceCard {
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    await import('./editor');
+    await import('./boilerplate-card-editor');
     return document.createElement('boilerplate-card-editor');
   }
 
