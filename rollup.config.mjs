@@ -5,10 +5,11 @@ import nodeResolve from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
 import typescript from '@rollup/plugin-typescript';
 import serve from 'rollup-plugin-serve';
+import pkg from './package.json' assert { type: 'json' };
 
 const dev = process.env.ROLLUP_WATCH;
 
-const serveopts = {
+const serveOptions = {
   contentBase: ['./dist'],
   host: '0.0.0.0',
   port: 5000,
@@ -18,26 +19,25 @@ const serveopts = {
   },
 };
 
-const plugins = [
-  nodeResolve({}),
-  commonjs(),
-  typescript(),
-  json(),
-  babel({
-    exclude: 'node_modules/**',
-    babelHelpers: 'bundled',
-  }),
-  dev && serve(serveopts),
-  !dev && terser(),
-];
-
 export default [
   {
-    input: 'src/boilerplate-card.ts',
+    input: 'src/index.ts',
     output: {
       dir: 'dist',
       format: 'es',
+      entryFileNames: `${pkg.name}.js`,
     },
-    plugins: [...plugins],
+    plugins: [
+      nodeResolve({}),
+      commonjs(),
+      typescript(),
+      json(),
+      babel({
+        exclude: 'node_modules/**',
+        babelHelpers: 'bundled',
+      }),
+      dev && serve(serveOptions),
+      !dev && terser(),
+    ],
   },
 ];

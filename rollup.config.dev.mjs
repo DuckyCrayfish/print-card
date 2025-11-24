@@ -2,13 +2,16 @@ import babel from '@rollup/plugin-babel';
 import json from '@rollup/plugin-json';
 import resolve from '@rollup/plugin-node-resolve';
 import typescript from '@rollup/plugin-typescript';
+import fs from 'fs';
 import serve from 'rollup-plugin-serve';
+import pkg from './package.json' assert { type: 'json' };
 
 export default {
-  input: ['src/boilerplate-card.ts'],
+  input: 'src/index.ts',
   output: {
-    dir: './dist',
+    dir: 'dist',
     format: 'es',
+    entryFileNames: `${pkg.name}.js`,
   },
   logLevel: 'debug',
   plugins: [
