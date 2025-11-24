@@ -6,7 +6,6 @@ import {
   getLovelace,
   handleAction,
   hasAction,
-  hasConfigOrEntityChanged,
 } from 'custom-card-helpers';
 import { CSSResultGroup, LitElement, PropertyValues, TemplateResult, css, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
@@ -66,11 +65,23 @@ export class BoilerplateCard extends LitElement implements LovelaceCard {
   }
 
   protected shouldUpdate(changedProps: PropertyValues): boolean {
-    if (!this._config) {
+    if (!this._config || !this.hass) {
       return false;
     }
 
-    return hasConfigOrEntityChanged(this, changedProps, false);
+    if (changedProps.has('_config')) {
+      return true;
+    }
+
+    if (this._config?.entity) {
+      const oldHass = changedProps.get('hass') as HomeAssistant | undefined;
+      if (oldHass) {
+        return oldHass.states[this._config.entity] !== this.hass.states[this._config.entity];
+      }
+      return true;
+    } else {
+      return false;
+    }
   }
 
   private _handleAction(ev: ActionHandlerEvent): void {
