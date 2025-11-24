@@ -1,8 +1,8 @@
 import { HomeAssistant, LovelaceCardEditor, fireEvent } from 'custom-card-helpers';
 import { CSSResultGroup, LitElement, TemplateResult, css, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { BoilerplateCardConfig } from './types';
-import { CardHelpers } from './types/stubs/home-assistant';
+import { BoilerplateCardConfig } from '../../types';
+import { CardHelpers } from '../../types/stubs/home-assistant';
 
 @customElement('boilerplate-card-editor')
 export class BoilerplateCardEditor extends LitElement implements LovelaceCardEditor {

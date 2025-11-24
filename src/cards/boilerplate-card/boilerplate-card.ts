@@ -10,10 +10,10 @@ import {
 } from 'custom-card-helpers';
 import { CSSResultGroup, LitElement, PropertyValues, TemplateResult, css, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { actionHandler } from './action-handler-directive';
-import { CARD_VERSION } from './const';
-import { localize } from './localize/localize';
-import type { BoilerplateCardConfig } from './types';
+import { actionHandler } from '../../action-handler-directive';
+import { CARD_VERSION } from '../../const';
+import { localize } from '../../localize/localize';
+import type { BoilerplateCardConfig } from '../../types';
 
 console.info(
   `%c BOILERPLATE-CARD %c ${localize('common.version')} ${CARD_VERSION} `,
